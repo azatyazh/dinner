@@ -1,96 +1,127 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <title>What's for dinner?</title>
-    <link rel="stylesheet" href="style.css" />
-    <script src="script.js"></script>
-  </head>
-  <body>
-    <div class="container">
-      <!--header here-->
-      <header class="header">
-        <h1>What's for Dinner?</h1>
-      </header>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>What's For Dinner?</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- hidden log in button to trigger modal -->
+    <button id="login-btn" class="admin-only" style="position:absolute; top:10px; right:10px; z-index:10; font-size: 10px; opacity: 0.5;">Admin Login</button>
 
-      <!--subheader-->
-      <div class="subheader">
-        <p>recipes</p>
-      </div>
+    <!-- HEADER (Visible to all) -->
+    <header class="main-header">
+        <h1>What's For Dinner?</h1>
+    </header>
 
-      <section class="carousel-section">
-        <button class="nav-arrow left-arrow">&larr;</button>
+    <!-- RECIPES SECTION (Visible to all) -->
+    <section class="recipe-section">
+        <div class="section-header">
+            <h2>Recipes</h2>
+            <!-- ADMIN ONLY: Add new recipe -->
+            <button id="add-recipe-btn" class="admin-only">+ New Recipe</button>
+        </div>
+        <div class="carousel-container">
+            <button class="carousel-arrow left-arrow">&larr;</button>
+            <div class="recipe-cards">
+                <div class="recipe-card">
+                    <div class="image-placeholder"></div>
+                    <p>Spaghetti Bolognese</p>
+                </div>
+                <div class="recipe-card">
+                    <div class="image-placeholder"></div>
+                    <p>Chicken Tacos</p>
+                </div>
+                <div class="recipe-card">
+                    <div class="image-placeholder"></div>
+                    <p>Veggie Stir Fry</p>
+                </div>
+                <div class="recipe-card">
+                    <div class="image-placeholder"></div>
+                    <p>Homemade Pizza</p>
+                </div>
+            </div>
+            <button class="carousel-arrow right-arrow">&rarr;</button>
+        </div>
+    </section>
 
-        <div class="carousel-items">
-          <!-- Item 1 -->
-          <div class="carousel-item">
-            <div class="image-placeholder"></div>
-            <p>description</p>
-          </div>
-          <!-- Item 2 -->
-          <div class="carousel-item">
-            <div class="image-placeholder"></div>
-            <p>description</p>
-          </div>
-          <!-- Item 3 -->
-          <div class="carousel-item">
-            <div class="image-placeholder"></div>
-            <p>description</p>
-          </div>
-          <!-- Item 4 -->
-          <div class="carousel-item">
-            <div class="image-placeholder"></div>
-            <p>description</p>
-          </div>
+    <!-- DAYS OF THE WEEK (Visible to all) -->
+    <section class="week-section">
+        <h2>Days of the Week</h2>
+        <div class="week-grid">
+            <div class="day-column">
+                <h3>Monday</h3>
+                <div class="day-slot" data-day="monday">+</div>
+            </div>
+            <div class="day-column">
+                <h3>Tuesday</h3>
+                <div class="day-slot" data-day="tuesday">+</div>
+            </div>
+            <div class="day-column">
+                <h3>Wednesday</h3>
+                <div class="day-slot" data-day="wednesday">+</div>
+            </div>
+            <div class="day-column">
+                <h3>Thursday</h3>
+                <div class="day-slot" data-day="thursday">+</div>
+            </div>
+            <div class="day-column">
+                <h3>Friday</h3>
+                <div class="day-slot" data-day="friday">+</div>
+            </div>
+            <div class="day-column">
+                <h3>Saturday</h3>
+                <div class="day-slot" data-day="saturday">+</div>
+            </div>
+            <div class="day-column">
+                <h3>Sunday</h3>
+                <!-- Example of a filled slot from your wireframe -->
+                <div class="day-slot" data-day="sunday">alina is tired</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- BOTTOM SECTION (ADMIN ONLY) -->
+    <section class="bottom-section admin-only">
+        <div class="leftovers-container">
+            <h2>Last Week Meals</h2>
+            <div class="leftovers-list">
+                <div class="leftover-item">
+                    <h4>Monday</h4>
+                    <div class="leftover-image"></div>
+                </div>
+                <div class="leftover-item">
+                    <h4>Tuesday</h4>
+                    <div class="leftover-image"></div>
+                </div>
+                <div class="leftover-item">
+                    <h4>Wednesday</h4>
+                    <div class="leftover-tag">Leftovers</div>
+                </div>
+            </div>
         </div>
 
-        <button class="nav-arrow right-arrow">&rarr;</button>
-        <button id="firstButton">Click here</button>
-      </section>
-
-      <section class="schedule-section">
-        <div class="schedule-header">
-          <p>days of the week</p>
+        <div class="grocery-container">
+            <h2>Grocery List 10.26</h2>
+            <div class="grocery-content">
+                <p>Grocery List</p>
+                <p class="price">$$ <br><span>(estimated price)</span></p>
+            </div>
         </div>
+    </section>
 
-        <div class="days-container">
-          <!-- Monday -->
-          <div class="day-column">
-            <span class="day-label">Monday</span>
-            <div class="add-box">+</div>
-          </div>
-          <!-- Tuesday -->
-          <div class="day-column">
-            <span class="day-label">Tuesday</span>
-            <div class="add-box">+</div>
-          </div>
-          <!-- Wednesday -->
-          <div class="day-column">
-            <span class="day-label">Wednesday</span>
-            <div class="add-box">+</div>
-          </div>
-          <!-- Thursday -->
-          <div class="day-column">
-            <span class="day-label">Thursday</span>
-            <div class="add-box">+</div>
-          </div>
-          <!-- Friday -->
-          <div class="day-column">
-            <span class="day-label">Friday</span>
-            <div class="add-box">+</div>
-          </div>
-          <!-- Saturday -->
-          <div class="day-column">
-            <span class="day-label">Saturday</span>
-            <div class="add-box">+</div>
-          </div>
-          <!-- Sunday -->
-          <div class="day-column">
-            <span class="day-label">Sunday</span>
-            <div class="add-box">+</div>
-          </div>
+    <!-- LOGIN MODAL -->
+    <div id="login-modal" class="modal hidden">
+        <div class="modal-content">
+            <span id="close-modal">&times;</span>
+            <h2>Log In</h2>
+            <input type="text" id="username" placeholder="Username (try 'admin')">
+            <input type="password" id="password" placeholder="Password">
+            <button id="submit-login">Log In</button>
         </div>
-      </section>
     </div>
-  </body>
+
+    <script src="script.js"></script>
+</body>
 </html>

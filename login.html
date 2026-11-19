@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>login - What's For Dinner?</title>
+    <link rel="stylesheet" href="style.css"> <!--attaching css-->
+</head>
+<!--log in page password not required yet-->
+<body class="login-page-body">
+
+    <div class="login-container">
+        <h1>What's for Dinner?</h1>
+        <p>you have to log in to continue</p>
+
+        <form id="login-form">
+            <input type="text" id="username" placeholder="Username (if alina try 'admin')" required>
+            <input type="password" id="password" placeholder="Password" required> <!--required later-->
+            <button type="submit">Logg in</button>
+        </form>
+<!--error message for password-->
+         <p id="error-msg" class="hidden" style="color:rgb(119, 26, 26); margin-top:10px;">Invalid username</p>
+
+    </div>
+<!--attaching js-->
+    <script src="script.js"></script>
+</body>
+</html>
