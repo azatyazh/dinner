@@ -144,6 +144,8 @@ body.user-view .admin-only {
     justify-content: space-between;
     gap: 20px;
     padding: 0 20px;
+    width: 100%;
+    overflow: hidden; /*can't let the whole page to move*/
 }
 
 .recipe-cards {
@@ -151,6 +153,9 @@ body.user-view .admin-only {
     gap: 30px;
     justify-content: center;
     flex-grow: 1;
+    overflow-x: auto; /*scroll if too many recipeis*/
+    padding-bottom: 10px;
+
 }
 
 .image-placeholder {
@@ -176,6 +181,7 @@ body.user-view .admin-only {
 
 .day-column { flex: 1; }
 .day-column h3 { font-weight: normal; font-size: 1.2rem; margin-bottom: 10px; }
+
 
 .day-slot {
     background-color: white;
@@ -214,4 +220,38 @@ body.user-view .admin-only {
     .week-grid { flex-direction: column; }
     .bottom-section { flex-direction: column; }
     .recipe-cards { flex-wrap: wrap; }
+}
+
+
+/* styling new recipy display */
+.modal {
+    position: fixed;
+    top: 0; left: 0; width: 100%; height: 100%;
+    background: rgba(0,0,0,0.5);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 1000;
+}
+
+.modal-content {
+    background: white;
+    padding: 20px;
+    border-radius: 8px;
+    width: 400px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.modal-content input, .modal-content textarea {
+    width: 100%;
+    padding: 8px;
+    margin-bottom: 10px;
+}
+
+.modal-buttons {
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
 }

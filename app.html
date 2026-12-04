@@ -1,109 +1,163 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>What's for Dinner?</title>
-    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="style.css" />
 
-    <!--need to immediately run if there's no user in sessionStorage, back to log in page-->   
-   
-   <script>
-        const currentUser = sessionStorage.getItem('currentUser');
-        if (!currentUser) {
-            window.location.href = 'login.html';
-        }
-
+    <!--need to immediately run if there's no user in sessionStorage, back to log in page-->
+    <script>
+      const currentUser = sessionStorage.getItem("currentUser");
+      if (!currentUser) {
+        window.location.href = "login.html";
+      }
     </script>
-
-</head>
-<body>
-
-<!--welcome message and log out button-->
+  </head>
+  <body>
+    <!--welcome message and log out button-->
     <div id="top-bar">
-        <span id="welcome-msg">Wellcome</span>
-        <button id="logout-btn">Log Out</button>
+      <span id="welcome-msg">Wellcome</span>
+      <button id="logout-btn">Log Out</button>
     </div>
 
     <!--main header-->
     <header class="main-header">
-        <h1>What's for Dinner?</h1>
+      <h1>What's for Dinner?</h1>
     </header>
 
     <!--recipe section (everyone can see but changes to admin)-->
     <section class="recipe-section">
-        <div class="section-header">
-            <h2>Recipes</h2>
-    <!--new recipe button for admin (me :) )-->
-            <button id="add-recipe-btn" class="admin-only">New Recipe</button>
-        </div>
-        <div class="carousel-container">
-            <button class="carousel-arrow left-arrow">&larr;</button>
-            <div class="recipe-cards"> <!--cards -->
-                <div class="recipe-card"> <!--individual meals-->
-                    <div class="image-placeholder"></div>
-                    <p>soup 1</p>
-                </div>
-
-                <div class="recipe-card">
-                    <div class="image-placeholder"></div>
-                    <p>soup 2</p>
-                </div>
-
-                <div class="recipe-card">
-                    <div class="image-placeholder"></div>
-                    <p>soup 3</p>
-                </div>
-
-                <div class="recipe-card">
-                    <div class="image-placeholder"></div>
-                    <p>soup 4</p>
-                </div>
-
-            </div>
-            <button class="carousel-arrow right-arrow">&rarr;</button>
-        </div>
+      <div class="section-header">
+        <h2>Recipes</h2>
+        <!--new recipe button for admin (me :) )-->
+        <button id="add-recipe-btn" class="admin-only">New Recipe</button>
+      </div>
+      <div class="carousel-container">
+        <button class="carousel-arrow left-arrow">&larr;</button>
+        <div class="recipe-cards"><!-- js cards will now be here --></div>
+        <button class="carousel-arrow right-arrow">&rarr;</button>
+      </div>
     </section>
-
 
     <!--days of the week everyone can see-->
     <section class="week-section">
-        <h2>Days of the Week</h2>
-        <div class="week-grid">
-            <div class="day-column"> <h3> Monday </h3> <div class="day-container" data-day="monday">+</div></div>
-            <div class="day-column"> <h3> Tuesday </h3> <div class="day-container" data-day="tuesday">+</div></div>
-            <div class="day-column"> <h3> Wednsday </h3> <div class="day-container" data-day="wednesday">+</div></div>
-            <div class="day-column"> <h3> Thursday </h3> <div class="day-container" data-day="thursday">+</div></div>
-            <div class="day-column"> <h3> Friday </h3> <div class="day-container" data-day="friday">+</div></div>
-            <div class="day-column"> <h3> Saturday </h3> <div class="day-container" data-day="saturday">+</div></div>
-            <div class="day-column"> <h3> Sunday </h3> <div class="day-container" data-day="sunday">alina not cooking</div></div>
+      <h2>Days of the Week</h2>
+      <div class="week-grid">
+        <div class="day-column">
+          <h3>Monday</h3>
+          <div class="day-slot" data-day="monday">+</div>
         </div>
+        <div class="day-column">
+          <h3>Tuesday</h3>
+          <div class="day-slot" data-day="tuesday">+</div>
+        </div>
+        <div class="day-column">
+          <h3>Wednsday</h3>
+          <div class="day-slot" data-day="wednesday">+</div>
+        </div>
+        <div class="day-column">
+          <h3>Thursday</h3>
+          <div class="day-slot" data-day="thursday">+</div>
+        </div>
+        <div class="day-column">
+          <h3>Friday</h3>
+          <div class="day-slot" data-day="friday">+</div>
+        </div>
+        <div class="day-column">
+          <h3>Saturday</h3>
+          <div class="day-slot" data-day="saturday">+</div>
+        </div>
+        <div class="day-column">
+          <h3>Sunday</h3>
+          <div class="day-slot" data-day="sunday">alina not cooking</div>
+        </div>
+      </div>
     </section>
 
-    <!--bottom section admin only-->
+    <!--bottom section admin only (finish this later)-->
     <section class="bottom-section admin-only">
-        <div class="leftovers-container">
-            <h2>Last Weeks Meals</h2>
-            <div class="leftovers-list">
-                <div class="leftover-item">  <h4>Monday</h4> <div class="leftover-image"> </div> </div>
-                <div class="leftover-item">  <h4>Tuesday</h4> <div class="leftover-image"> </div> </div>
-                <div class="leftover-item">  <h4>Wednsday</h4> <div class="leftover-tag"> Finish leftovers </div> </div>
-            </div>
+      <div class="leftovers-container">
+        <h2>Last Weeks Meals</h2>
+        <div class="leftovers-list">
+          <div class="leftover-item">
+            <h4>Monday</h4>
+            <div class="leftover-image"></div>
+          </div>
+          <div class="leftover-item">
+            <h4>Tuesday</h4>
+            <div class="leftover-image"></div>
+          </div>
+          <div class="leftover-item">
+            <h4>Wednsday</h4>
+            <div class="leftover-tag">Finish leftovers</div>
+          </div>
         </div>
+      </div>
 
-    <!--grocery space for total-->
-        <div class="grocery-container">
-            <h2> Grocery List 11.02.26 </h2>
-            <div class="grocery-continer">
-                <p>Grocery List</p>
-                <p class="price">$$ <br><span>estimated price</span></p>
-            </div>
-
+      <!--grocery space for total-->
+      <div class="grocery-container">
+        <h2>Grocery List 11.02.26</h2>
+        <div class="grocery-continer">
+          <p>Grocery List</p>
+          <p class="price">$$ <br /><span>estimated price</span></p>
         </div>
-
+      </div>
     </section>
 
+    <div id="recipe-modal" class="modal hidden">
+      <div class="modal-content">
+        <h2>Add New Recipe</h2>
+        <form id="new-recipe-form">
+          <input
+            type="text"
+            id="recipe-title"
+            placeholder="Recipe Title (e.g., Chicken Soup)"
+            required
+          />
 
+          <!-- image upload -->
+          <label for="recipe-image">Upload Image:</label>
+          <input type="file" id="recipe-image" accept="image/*" />
+
+          <label for="recipe-directions">Directions:</label>
+          <textarea
+            id="recipe-directions"
+            rows="4"
+            placeholder="How to cook..."
+          ></textarea>
+
+          <div class="modal-buttons">
+            <button type="button" id="cancel-recipe-btn">Cancel</button>
+            <button type="submit">Save Recipe</button>
+          </div>
+        </form>
+      </div>
+    </div>
+    
+    <!-- modal for meal plan -->
+    <div id="meal-modal" class="modal hidden">
+      <div class="modal-content">
+        <h2>What is being cooked?</h2>
+
+        <input
+          type="text"
+          id="meal-input"
+          placeholder="Enter meal name like Pizza"
+          required
+        />
+
+        <div class="modal-buttons">
+          <button type="button" id="cancel-meal-btn">Cancel</button>
+          <button type="button" id="save-meal-btn">Save</button>
+        </div>
+      </div>
+    </div>
+
+
+
+
+    
     <script src="script.js"></script>
-</body>
+  </body>
 </html>
