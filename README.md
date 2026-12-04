@@ -24,7 +24,7 @@ Install the required Node dependencies:
    `npm install express pg cors`
 Start the server:
    `node server.js` - link provided in my slides
-   *(The server will run on http://localhost:3000)*
+   The server will run on http://localhost:3000
 
 Frontend Setup
 Open `login.html` in browser or live server extention 
