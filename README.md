@@ -35,7 +35,7 @@ Known Issues
 Passwords: Currently stored in plain text
 Images: Are not saved in database 
 User Requests: User can request a meal but requests are not yet saved to database
-Security: Admin routes are protected on the client side but requrie server side authentication in the future 
+Security: Admin routes are protected on the client side but requrie server side authentication in the future
 
 
 Acknowledgements
